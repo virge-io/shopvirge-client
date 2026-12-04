@@ -1,0 +1,42 @@
+name: CI Python
+
+on:
+    pull_request:
+        paths:
+            - 'python/**'
+            - 'openapi.json'
+            - '.github/workflows/ci-python.yml'
+    push:
+        branches: [main]
+        paths:
+            - 'python/**'
+            - 'openapi.json'
+            - '.github/workflows/ci-python.yml'
+
+permissions:
+    contents: read
+
+defaults:
+    run:
+        working-directory: python
+
+jobs:
+    python:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: astral-sh/setup-uv@v6
+            - run: uv lock
+            - run: uv sync --locked
+            - run: uv run --no-sync python scripts/generate.py
+            - name: Generated code matches openapi.json
+              run: |
+                  if [ -n "$(git status --porcelain -- .)" ]; then
+                      git status --porcelain -- .
+                      echo "::error::Generated code or version is out of date. Run 'uv run python scripts/generate.py' (and 'uv lock') in python/ and commit the result."
+                      exit 1
+                  fi
+            - run: uv run --no-sync ruff check scripts tests
+            - run: uv run --no-sync ruff format --check scripts tests
+            - run: uv run --no-sync pytest
+            - run: uv build

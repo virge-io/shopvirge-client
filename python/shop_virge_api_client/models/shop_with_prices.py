@@ -1,0 +1,168 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, Self, TypeVar, cast
+from uuid import UUID
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+T = TypeVar("T", bound="ShopWithPrices")
+
+
+@_attrs_define
+class ShopWithPrices:
+    """
+    Attributes:
+        name (str):
+        description (str):
+        vat_standard (float):
+        vat_lower_1 (float):
+        vat_lower_2 (float):
+        vat_lower_3 (float):
+        vat_special (float):
+        vat_zero (float):
+        id (UUID):
+        internal_url (None | str | Unset):
+        external_url (None | str | Unset):
+    """
+
+    name: str
+    description: str
+    vat_standard: float
+    vat_lower_1: float
+    vat_lower_2: float
+    vat_lower_3: float
+    vat_special: float
+    vat_zero: float
+    id: UUID
+    internal_url: None | str | Unset = UNSET
+    external_url: None | str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        name = self.name
+
+        description = self.description
+
+        vat_standard = self.vat_standard
+
+        vat_lower_1 = self.vat_lower_1
+
+        vat_lower_2 = self.vat_lower_2
+
+        vat_lower_3 = self.vat_lower_3
+
+        vat_special = self.vat_special
+
+        vat_zero = self.vat_zero
+
+        id = str(self.id)
+
+        internal_url: None | str | Unset
+        if isinstance(self.internal_url, Unset):
+            internal_url = UNSET
+        else:
+            internal_url = self.internal_url
+
+        external_url: None | str | Unset
+        if isinstance(self.external_url, Unset):
+            external_url = UNSET
+        else:
+            external_url = self.external_url
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update(
+            {
+                "name": name,
+                "description": description,
+                "vat_standard": vat_standard,
+                "vat_lower_1": vat_lower_1,
+                "vat_lower_2": vat_lower_2,
+                "vat_lower_3": vat_lower_3,
+                "vat_special": vat_special,
+                "vat_zero": vat_zero,
+                "id": id,
+            }
+        )
+        if internal_url is not UNSET:
+            field_dict["internal_url"] = internal_url
+        if external_url is not UNSET:
+            field_dict["external_url"] = external_url
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        name = d.pop("name")
+
+        description = d.pop("description")
+
+        vat_standard = d.pop("vat_standard")
+
+        vat_lower_1 = d.pop("vat_lower_1")
+
+        vat_lower_2 = d.pop("vat_lower_2")
+
+        vat_lower_3 = d.pop("vat_lower_3")
+
+        vat_special = d.pop("vat_special")
+
+        vat_zero = d.pop("vat_zero")
+
+        id = UUID(d.pop("id"))
+
+        def _parse_internal_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        internal_url = _parse_internal_url(d.pop("internal_url", UNSET))
+
+        def _parse_external_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        external_url = _parse_external_url(d.pop("external_url", UNSET))
+
+        shop_with_prices = cls(
+            name=name,
+            description=description,
+            vat_standard=vat_standard,
+            vat_lower_1=vat_lower_1,
+            vat_lower_2=vat_lower_2,
+            vat_lower_3=vat_lower_3,
+            vat_special=vat_special,
+            vat_zero=vat_zero,
+            id=id,
+            internal_url=internal_url,
+            external_url=external_url,
+        )
+
+        shop_with_prices.additional_properties = d
+        return shop_with_prices
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties
